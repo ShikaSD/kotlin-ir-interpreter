@@ -1,5 +1,12 @@
-package irinterpreter
+package irinterpreter.visitor
 
+import irinterpreter.IrInterpreterContext
+import irinterpreter.primitive.Frame
+import irinterpreter.primitive.Value
+import irinterpreter.primitive.pushIrCompound
+import irinterpreter.primitive.pushIrSingle
+import irinterpreter.primitive.pushValue
+import irinterpreter.withCurrentFrame
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.declarations.IrSymbolOwner
 import org.jetbrains.kotlin.ir.declarations.IrVariable

@@ -1,15 +1,15 @@
 package irinterpreter
 
+import irinterpreter.primitive.Frame
+import irinterpreter.primitive.Instruction
+import irinterpreter.primitive.Value
+import irinterpreter.primitive.popInstruction
+import irinterpreter.primitive.popValue
+import irinterpreter.primitive.pushIrCompound
+import irinterpreter.primitive.pushValue
+import irinterpreter.visitor.IrCompoundInterpreter
+import irinterpreter.visitor.IrSingleInterpreter
 import org.jetbrains.kotlin.ir.expressions.IrExpression
-
-class IrInterpreterContext(
-    val stack: CallStack = CallStack(),
-    val staticContext: StaticContext = StaticContext(),
-)
-
-inline fun IrInterpreterContext.withCurrentFrame(block: Frame.() -> Unit) {
-    block(stack.currentFrame)
-}
 
 class IrInterpreter(private val context: IrInterpreterContext) {
     private val compoundExpressionInterpreter = IrCompoundInterpreter()

@@ -1,8 +1,15 @@
-package irinterpreter
+package irinterpreter.visitor
 
+import irinterpreter.IrInterpreterContext
 import irinterpreter.calls.interpretBuiltinsCall
 import irinterpreter.calls.interpretDefinedCall
 import irinterpreter.calls.interpretReflectionCall
+import irinterpreter.primitive.Frame
+import irinterpreter.primitive.Value
+import irinterpreter.primitive.popValue
+import irinterpreter.primitive.pushIrCompound
+import irinterpreter.primitive.pushValue
+import irinterpreter.withCurrentFrame
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
 import org.jetbrains.kotlin.ir.declarations.IrVariable

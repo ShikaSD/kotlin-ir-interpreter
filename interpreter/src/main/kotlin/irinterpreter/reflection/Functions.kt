@@ -1,10 +1,10 @@
 package irinterpreter.reflection
 
-import irinterpreter.Frame
+import irinterpreter.primitive.Frame
 import irinterpreter.IrInterpreter
 import irinterpreter.IrInterpreterContext
-import irinterpreter.Value
-import irinterpreter.pushIrCompound
+import irinterpreter.primitive.Value
+import irinterpreter.primitive.pushIrCompound
 import org.jetbrains.kotlin.ir.util.statements
 
 fun Value.Function.reflected(context: IrInterpreterContext): Any {

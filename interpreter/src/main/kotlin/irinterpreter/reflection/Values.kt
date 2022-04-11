@@ -1,7 +1,7 @@
 package irinterpreter.reflection
 
 import irinterpreter.IrInterpreterContext
-import irinterpreter.Value
+import irinterpreter.primitive.Value
 
 fun Value.reflected(context: IrInterpreterContext): Any? =
     when (this) {

@@ -3,13 +3,13 @@ package irinterpreter.calls
 import copied.interpretBinaryFunction
 import copied.interpretTernaryFunction
 import copied.interpretUnaryFunction
-import irinterpreter.Frame
+import irinterpreter.primitive.Frame
 import irinterpreter.IrInterpreterContext
-import irinterpreter.LocalEnv
-import irinterpreter.Value
-import irinterpreter.popValue
-import irinterpreter.pushIrCompound
-import irinterpreter.pushValue
+import irinterpreter.primitive.LocalEnv
+import irinterpreter.primitive.Value
+import irinterpreter.primitive.popValue
+import irinterpreter.primitive.pushIrCompound
+import irinterpreter.primitive.pushValue
 import irinterpreter.reflection.getKotlinLikeMethod
 import irinterpreter.reflection.reflected
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationWithName
@@ -178,7 +178,6 @@ fun interpretReflectionCall(expression: IrCall, context: IrInterpreterContext) {
     method.isAccessible = true
 
     // Step 2: Invoking the found method
-
     val dispatchReceiver = expression.dispatchReceiver?.let {
         context.stack.currentFrame.popValue()
             ?: throw IllegalStateException("Expected value on stack for receiver in ${expression.dump()}")
