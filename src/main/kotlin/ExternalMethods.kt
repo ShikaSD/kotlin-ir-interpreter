@@ -18,7 +18,7 @@ fun externalMethodTest5() {
     // returns unit
 }
 
-var test6_helper = 1
+private var test6_helper = 1
 fun externalMethodTest6(): List<Int> {
     val list = mutableListOf<Int>()
     repeat(3) {

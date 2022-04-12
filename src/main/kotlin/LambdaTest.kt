@@ -1,4 +1,4 @@
-val lambda1 = { 42 }
+private val lambda1 = { 42 }
 
 fun test1(): Int =
     lambda1()
@@ -15,7 +15,7 @@ fun test3(): Int {
     return lambda()
 }
 
-fun helper_test4(lambda: () -> Int): Int {
+private fun helper_test4(lambda: () -> Int): Int {
     return lambda()
 }
 
@@ -26,7 +26,7 @@ fun test4(): Int {
     return helper_test4(lambda)
 }
 
-fun helper_test5(): () -> Int {
+private fun helper_test5(): () -> Int {
     val value = 42
     return { value }
 }

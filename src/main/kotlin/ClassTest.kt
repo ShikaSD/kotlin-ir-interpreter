@@ -1,10 +1,10 @@
-class ClassTest {
+private class ClassTest {
     var a: String? = null
 }
 
-class ClassTest2(val a: String = "Test2")
+private class ClassTest2(val a: String = "Test2")
 
-class ClassTest3(private var a: String) {
+private class ClassTest3(private var a: String) {
     fun setA(value: String) {
         a = value
     }
