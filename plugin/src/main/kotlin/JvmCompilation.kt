@@ -1,5 +1,5 @@
 import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension
-import org.jetbrains.kotlin.backend.common.serialization.DescriptorByIdSignatureFinderImpl
+//import org.jetbrains.kotlin.backend.common.serialization.DescriptorByIdSignatureFinderImpl
 import org.jetbrains.kotlin.backend.common.serialization.DeserializationStrategy
 import org.jetbrains.kotlin.backend.jvm.JvmGeneratorExtensionsImpl
 import org.jetbrains.kotlin.backend.jvm.JvmIrTypeSystemContext
@@ -72,7 +72,7 @@ class JvmCompilation {
                 message: String,
                 location: CompilerMessageSourceLocation?
             ) {
-                println("${severity.presentableName}: $message")
+//                println("${severity.presentableName}: $message")
             }
         })
         configuration.put(JVMConfigurationKeys.IR, true)
@@ -116,7 +116,7 @@ class JvmCompilation {
             generatorContext.moduleDescriptor,
             generatorContext.symbolTable,
             generatorContext.irBuiltIns,
-            DescriptorByIdSignatureFinderImpl(generatorContext.moduleDescriptor, mangler),
+//            DescriptorByIdSignatureFinderImpl(generatorContext.moduleDescriptor, mangler),
             extensions
         )
         val frontEndContext = object : TranslationPluginContext {
@@ -137,26 +137,26 @@ class JvmCompilation {
             frontEndContext,
             stubGenerator,
             mangler,
-            enableIdSignatures = false
+//            enableIdSignatures = false
         )
 
-        val deps = mutableSetOf<ModuleDescriptor>()
+        val depModules = mutableSetOf<ModuleDescriptor>()
         fun ModuleDescriptor.addModuleDeps() {
             allDependencyModules.forEach {
-                deps.add(it)
+                depModules.add(it)
                 it.addModuleDeps()
             }
         }
         generatorContext.moduleDescriptor.addModuleDeps()
 
-        val kotlinLibraries = deps.mapNotNull {
+        val kotlinLibraries = depModules.mapNotNull {
             val capability = it.getCapability(KlibModuleOrigin.CAPABILITY)
             val kotlinLibrary = (capability as? DeserializedKlibModuleOrigin)?.library
 
             irLinker.deserializeIrModuleHeader(
                 moduleDescriptor = it,
                 kotlinLibrary = kotlinLibrary,
-                deserializationStrategy = { DeserializationStrategy.ALL },
+                deserializationStrategy = DeserializationStrategy.ALL,
                 _moduleName = it.name.asString()
             )
 

@@ -1,5 +1,5 @@
 plugins {
-    id("org.jetbrains.kotlin.jvm") version "1.7.0-dev-2971"
+    id("org.jetbrains.kotlin.jvm") version "1.6.10"
     `java-gradle-plugin`
     `kotlin-dsl`
 }
@@ -22,6 +22,11 @@ gradlePlugin {
 
 dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib")
-    implementation("org.jetbrains.kotlin:kotlin-compiler-embeddable")
+    implementation("org.jetbrains.kotlin:kotlin-compiler")
     implementation("org.jetbrains.kotlin:kotlin-gradle-plugin-api")
+
+    val ktor_version = "2.0.0"
+    implementation("io.ktor:ktor-server-core:$ktor_version")
+    implementation("io.ktor:ktor-server-netty:$ktor_version")
+    implementation("io.ktor:ktor-server-websockets:$ktor_version")
 }

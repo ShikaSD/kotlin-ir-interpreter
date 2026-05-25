@@ -1,4 +1,4 @@
-fun returnsString() = "String"
+fun returnsString() = "Test12"
 fun returnsInt() = 0
 fun returnsNull() = null
 

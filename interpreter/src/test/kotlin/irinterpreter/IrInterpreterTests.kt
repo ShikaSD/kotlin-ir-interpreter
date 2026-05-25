@@ -1,7 +1,7 @@
 package irinterpreter
 
+import common.irintepreter.primitive.Value
 import irinterpreter.klib.deserializeKlib
-import irinterpreter.primitive.Value
 import org.jetbrains.kotlin.backend.common.ir.simpleFunctions
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
 import org.jetbrains.kotlin.ir.declarations.IrFile

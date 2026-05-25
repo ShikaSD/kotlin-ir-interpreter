@@ -1,3 +1,5 @@
+import io.ktor.server.engine.embeddedServer
+import io.ktor.server.netty.Netty
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.api.file.FileCollection
@@ -7,7 +9,6 @@ import org.gradle.api.provider.SetProperty
 import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.TaskAction
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmOptions
 import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
 import org.jetbrains.kotlin.gradle.plugin.KotlinCompilerPluginSupportPlugin
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
@@ -24,11 +25,18 @@ class KlibCompilationPlugin : KotlinCompilerPluginSupportPlugin {
     override fun applyToCompilation(kotlinCompilation: KotlinCompilation<*>): Provider<List<SubpluginOption>> {
         val project = kotlinCompilation.target.project
 
-        val taskProvider = project.tasks.register(
+        project.tasks.register(
             "generate${kotlinCompilation.name.capitalize()}Klib",
             CompileKlibTask::class.java,
             kotlinCompilation
         )
+
+        project.tasks.register(
+            "watch${kotlinCompilation.name.capitalize()}Klib",
+            ContinuousCompileKlibTask::class.java,
+            kotlinCompilation
+        )
+
         return kotlinCompilation.target.project.provider { emptyList() }
     }
 
@@ -42,7 +50,8 @@ class KlibCompilationPlugin : KotlinCompilerPluginSupportPlugin {
         kotlinCompilation.platformType == KotlinPlatformType.jvm
 }
 
-abstract class CompileKlibTask @Inject constructor(compilation: KotlinCompilation<KotlinJvmOptions>) : DefaultTask() {
+abstract class CompileKlibTask @Inject constructor(compilation: KotlinCompilation<*>) :
+    DefaultTask() {
 
     @get:InputFiles
     val sources: SetProperty<File> = project.objects.setProperty(File::class.java)
@@ -60,7 +69,7 @@ abstract class CompileKlibTask @Inject constructor(compilation: KotlinCompilatio
     }
 
     @TaskAction
-    fun action() {
+    open fun action() {
         val outputFile = outputKlib.get()
         if (!outputFile.exists()) {
             outputFile.createNewFile()
@@ -68,4 +77,20 @@ abstract class CompileKlibTask @Inject constructor(compilation: KotlinCompilatio
         JvmCompilation().compile("Test", deps.get().files, sources.get(), outputFile)
     }
 
+}
+
+abstract class ContinuousCompileKlibTask @Inject constructor(compilation: KotlinCompilation<*>) :
+    CompileKlibTask(compilation) {
+    @TaskAction
+    override fun action() {
+        val server = embeddedServer(Netty, port = 5556) {
+            klibListener(sources, deps, outputKlib) { super.action() }
+        }
+
+        try {
+            server.start(wait = true)
+        } finally {
+            server.stop()
+        }
+    }
 }

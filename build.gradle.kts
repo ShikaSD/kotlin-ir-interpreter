@@ -1,10 +1,17 @@
 plugins {
-    kotlin("jvm") version "1.7.0-dev-2971"
+    kotlin("jvm") version "1.6.10"
     id("something.klib")
+    id("com.android.application") version "7.1.2" apply false
+}
+
+buildscript {
+    dependencies {
+    }
 }
 
 allprojects {
     repositories {
+        google()
         mavenCentral()
         maven("https://maven.pkg.jetbrains.space/kotlin/p/kotlin/dev/")
     }
@@ -12,5 +19,4 @@ allprojects {
 
 dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib")
-    implementation("org.jetbrains.kotlin:kotlin-compiler-embeddable")
 }

@@ -1,11 +1,11 @@
 plugins {
     id("org.jetbrains.kotlin.jvm")
-    id("something.klib")
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlin:kotlin-stdlib")
-    implementation("org.jetbrains.kotlin:kotlin-compiler-embeddable")
+    implementation(kotlin("stdlib"))
+    implementation(kotlin("compiler"))
+    implementation(project(":interpreter:model"))
 
     testImplementation("org.jetbrains.kotlin:kotlin-test")
 }
